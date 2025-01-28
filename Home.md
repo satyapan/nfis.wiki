@@ -7,7 +7,7 @@ from nfis import *
 
 ## Matched filter imaging
 
-#### Step 1: Make ms_data_mf object
+#### Step 1: Load visibility data
 ```
 ms_data_obj = ms_data_mf(ms_file, data_col='NFI_SIM', timerange='full', retain_data=False)
 ```
@@ -46,7 +46,7 @@ Arguments:
 
 ## Maximum likelihood imaging
 
-#### Step 1: Make ms_data_mf object
+#### Step 1: Load visibility data
 ```
 ms_data_obj = ms_data(ms_file, data_col='NFI_SIM', timerange='full')
 ```
@@ -90,7 +90,7 @@ Arguments:
 
 ## Simulations
 
-#### Step 1: Make simulator object
+#### Step 1: Make simulator
 ```
 nf_sim_obj = nf_sim(ms_file, data_col='NFI_SIM', fullpol=True)
 ```
