@@ -1,4 +1,4 @@
-# Constructing and plotting near field images and performing simulations with nfis
+# Near field imaging and simulations with nfis
 
 ## Import module
 ```
