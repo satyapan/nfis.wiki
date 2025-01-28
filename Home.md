@@ -104,7 +104,7 @@ Arguments:
 nf_sim_obj.sim_sources_ms(locations, intensities, dipole_props=None, maxthreads=12)
 ```
 Arguments:
-- locations (list or str): List of locations of near field sources. e.g. [[x1,y1,z1],[x2,y2,z2],[x3,y3,z3]]. If str it refers to a text file containing the source locations, with each source in a line, and x,y,z separated by commas.
+- locations (list or str): List of locations of near field sources. e.g. \[\[x1,y1,z1\],\[x2,y2,z2\],\[x3,y3,z3\]\]. If str it refers to a text file containing the source locations, with each source in a line, and x,y,z separated by commas.
 - intensities (list): List of intensity arrays for the sources. e.g. [a1, a2, a3] where ai is an array of length N_freq with the spectral powers
 - dipole_props (list): If not None, this indicates the properties of the emitter: (dipole_angle,dipole_direction,dipole_pattern) where dipole_angle is the angle the dipole makes with the East, in deg, dipole_direction is 1 or -1, dipole_pattern is True or False based on whether to imprint a sin^2(theta) attenuation factor.
 - maxthreads (int): Maximum number of threads over which to parallelize.
