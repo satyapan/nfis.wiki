@@ -1,4 +1,4 @@
-# Constructing and plotting matched filter near field images with nfis
+# Constructing and plotting near field images with nfis
 
 ## Import module
 ```
@@ -43,4 +43,48 @@ Arguments:
 - channel (str or int): If image obj created with avg=True, this is not needed. Else 'all' would average all channels and integer would only plot specified channel.
 - fig_name (str): Path to save the plot
 
+
+## Maximum likelihood imaging
+
+#### Step 1: Make ms_data_mf object
+```
+ms_data_obj = ms_data(ms_file, data_col='NFI_SIM', timerange='full')
+```
+Arguments  
+- ms_file (str or list): Path to ms, or list of multiple paths.
+- data_col (str): Data column to use  
+- timerange (str or tuple): 'full' or tuple of two integers corresponding to start and end times 
+
+#### Step 2: Make image generator
+```
+nfi_gen_obj = ms_data_obj.get_nfi_gen(N_pix=50, dm=200, offset=(0,0,0), stokes='V', N_ch_set=1, bl_cut=None, fullpol=False, dipole_prop=None)
+```
+Arguments:  
+- N_pix (int): Number of pixels along each side
+- dm (float): Total width of grid in meter
+- offset (tuple): (x,y,z) indicating x,y,z location of the center of the image with respect to the average x,y,z values of the array layout
+- stokes (str): Stokes parameter to use. Options are 'I','Q','U','V','XX','XY','YX','YY'.
+- N_ch_set (int): Number of channels to group together to perform inversion independently.
+- bl_cut (str): Only use baseline lengths below this limit
+- fullpol (bool): If True, the instrumental polarization is accounted for in inversion
+- dipole_prop (tuple): If not None, this indicates the properties of the emitter: (dipole_angle,dipole_direction,dipole_pattern) where dipole_angle is the angle the dipole makes with the East, in deg, dipole_direction is 1 or -1, dipole_pattern is True or False based on whether to imprint a sin^2(theta) attenuation factor.
+
+#### Step 3: Make image
+```
+nfi_obj = nfi_gen_obj.get_nfi(apply_nan_mask=True, apply_autocorr_mask=True, N_ch_max=None, eqn_solver=eqn_solver_fun)
+```
+Arguments:
+- apply_nan_mask (bool): Mask out nans
+- apply_autocorr_mask (bool): Mask out autocorrelation
+- N_ch_max (int): Maximum channel to use. If None, all channels are used
+- eqn_solver (func): The algorithm to perform inversion. Default is eqn_solver_fun which uses scipy.linalg.lstsq. Custom functions can be used instead.
+
+#### Step 4: Plot image
+```
+nfi_obj.plot(ax=None, channel='avg', fig_name='nfi_test', **kargs)
+```
+Arguments:
+- ax (obj): Axis object on which to plot. If None, a new figure and axis is created.
+- channel (str or int): 'avg' will plot frequency averaged image. Integer value will plot specified channel. 'all' will make a movie and save it as a gif file.
+- fig_name (str): Path to save the plot.
 
