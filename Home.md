@@ -9,7 +9,7 @@ from nfis import *
 
 #### Step 1: Load visibility data
 ```
-ms_data_obj = ms_data_mf(ms_file, data_col='DATA', timerange='full', retain_data=False)
+ms_data_obj = ms_data_mf(ms_file, data_col='DATA', timerange='full')
 ```
 Arguments  
 - ms_file (str or list): Path to ms, or list of multiple paths.
