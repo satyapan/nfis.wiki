@@ -9,7 +9,7 @@ from nfis import *
 
 #### Step 1: Load visibility data
 ```
-ms_data_obj = ms_data_mf(ms_file, data_col='NFI_SIM', timerange='full', retain_data=False)
+ms_data_obj = ms_data_mf(ms_file, data_col='DATA', timerange='full', retain_data=False)
 ```
 Arguments  
 - ms_file (str or list): Path to ms, or list of multiple paths.
@@ -18,7 +18,7 @@ Arguments
 
 #### Step 2: Make image generator
 ```
-nfi_gen_obj = ms_data_obj.get_nfi_gen(N_pix=100, dm=300, offset=(0,0,0), stokes='V', channels='all',z_list=None)
+nfi_gen_obj = ms_data_obj.get_nfi_gen(N_pix=100, dm=300, offset=(0,0,0), stokes='V', channels='all', z_list=None)
 ```
 Arguments:  
 - N_pix (int): Number of pixels along each side
@@ -45,7 +45,7 @@ Arguments:
 - fig_name (str): Path to save the plot
 
 
-## Maximum likelihood imaging
+## MAP imaging
 
 #### Step 1: Load visibility data
 ```
