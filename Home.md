@@ -18,7 +18,7 @@ Arguments
 
 #### Step 2: Make image generator
 ```
-nfi_gen_obj = ms_data_obj.get_nfi_gen(N_pix=100, dm=300, offset=(0,0,0), stokes='V', channels='all')
+nfi_gen_obj = ms_data_obj.get_nfi_gen(N_pix=100, dm=300, offset=(0,0,0), stokes='V', channels='all',z_list=None)
 ```
 Arguments:  
 - N_pix (int): Number of pixels along each side
@@ -26,6 +26,7 @@ Arguments:
 - offset (tuple): (x,y,z) indicating x,y,z location of the center of the image with respect to the average x,y,z values of the array layout
 - stokes (str): Stokes parameter to use. Options are 'I','Q','U','V','XX','XY','YX','YY'
 - channels (str or int): 'all' or integer indicating number of channels to image starting from the first
+- z_list (None or list): If None, return a 2D image. If list of z values is given, return a list of 2D images at those z values.
 
 #### Step 3: Make image
 ```
