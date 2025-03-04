@@ -27,6 +27,7 @@ Arguments:
 - stokes (str): Stokes parameter to use. Options are 'I','Q','U','V','XX','XY','YX','YY'
 - channels (str or int): 'all' or integer indicating number of channels to image starting from the first
 - z_list (None or list): If None, return a 2D image. If list of z values is given, return a list of 2D images at those z values.
+- array_loc (list): Mean location of the array in the format [longitude (deg), latitude (deg), altitude (m)]. Default: location of NenuFAR
 
 #### Step 3: Make image
 ```
@@ -69,6 +70,7 @@ Arguments:
 - bl_cut (str): Only use baseline lengths below this limit
 - fullpol (bool): If True, the instrumental polarization is accounted for in inversion
 - dipole_prop (tuple): If not None, this indicates the properties of the emitter: (dipole_angle,dipole_direction,dipole_pattern) where dipole_angle is the angle the dipole makes with the East, in deg, dipole_direction is 1 or -1, dipole_pattern is True or False based on whether to imprint a sin^2(theta) attenuation factor.
+- array_loc (list): Mean location of the array in the format [longitude (deg), latitude (deg), altitude (m)]. Default: location of NenuFAR
 
 #### Step 3: Make image
 ```
@@ -99,6 +101,7 @@ Arguments:
 - ms_file (str): Path to ms file where simulation is to be performed
 - data_col (str): Data column to use. If column already present, the data will be replaced. If not, a new column will be created.
 - fullpol (bool): If True, instrumental polarization effect is included in simulated data.
+- array_loc (list): Mean location of the array in the format [longitude (deg), latitude (deg), altitude (m)]. Default: location of NenuFAR
 
 #### Step 2: Simulate data
 ```
