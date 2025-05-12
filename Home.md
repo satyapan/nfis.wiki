@@ -28,6 +28,7 @@ Arguments:
 - channels (str or int): 'all' or integer indicating number of channels to image starting from the first
 - z_list (None or list): If None, return a 2D image. If list of z values is given, return a list of 2D images at those z values.
 - array_loc (list): Mean location of the array in the format [longitude (deg), latitude (deg), altitude (m)]. Default: location of NenuFAR
+- sim_ateam (list, optional): A list containing strings of names of sky sources to simulate and image.
 
 #### Step 3: Make image
 ```
