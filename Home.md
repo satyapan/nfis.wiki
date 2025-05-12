@@ -18,7 +18,7 @@ Arguments
 
 #### Step 2: Make image generator
 ```
-nfi_gen_obj = ms_data_obj.get_nfi_gen(N_pix=100, dm=300, offset=(0,0,0), stokes='V', channels='all', z_list=None)
+nfi_gen_obj = ms_data_obj.get_nfi_gen(N_pix=100, dm=300, offset=(0,0,0), stokes='V', channels='all', z_list=None, array_loc=array_loc, sim_ateam=sim_ateam)
 ```
 Arguments:  
 - N_pix (int): Number of pixels along each side
